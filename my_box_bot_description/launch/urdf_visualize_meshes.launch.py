@@ -26,7 +26,7 @@ def generate_launch_description():
     
     # Publish Robot Desciption in String form in the topic /robot_description
     publish_robot_description = Node(
-        package='box_bot_gazebo',
+        package=package_description,
         executable='robot_description_publisher.py',
         name='robot_description_publisher',
         output='screen',
