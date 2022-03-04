@@ -12,7 +12,7 @@ import xacro
 def generate_launch_description():
 
     ####### DATA INPUT ##########
-    urdf_file = 'box_bot_control.urdf'
+    urdf_file = 'box_bot_control_complete.urdf'
     #xacro_file = "box_bot.xacro"
     package_description = "my_box_bot_description"
 
@@ -46,7 +46,7 @@ def generate_launch_description():
     )
 
     # RVIZ Configuration
-    rviz_config_dir = os.path.join(get_package_share_directory(package_description), 'rviz', 'urdf_vis.rviz')
+    rviz_config_dir = os.path.join(get_package_share_directory(package_description), 'rviz', 'gazebo_vis.rviz')
 
 
     rviz_node = Node(

@@ -67,6 +67,8 @@ Visualization Manager:
           Value: true
         left_wheel:
           Value: true
+        odom:
+          Value: true
         right_wheel:
           Value: true
       Marker Scale: 0.20000000298023224
@@ -75,20 +77,21 @@ Visualization Manager:
       Show Axes: true
       Show Names: false
       Tree:
-        base_link:
-          chassis:
-            back_yaw_link:
-              back_roll_link:
-                back_pitch_link:
-                  {}
-            front_yaw_link:
-              front_roll_link:
-                front_pitch_link:
-                  {}
-            left_wheel:
-              {}
-            right_wheel:
-              {}
+        odom:
+          base_link:
+            chassis:
+              back_yaw_link:
+                back_roll_link:
+                  back_pitch_link:
+                    {}
+              front_yaw_link:
+                front_roll_link:
+                  front_pitch_link:
+                    {}
+              left_wheel:
+                {}
+              right_wheel:
+                {}
       Update Interval: 0
       Value: true
     - Alpha: 1
@@ -166,7 +169,7 @@ Visualization Manager:
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
-    Fixed Frame: base_link
+    Fixed Frame: odom
     Frame Rate: 30
   Name: root
   Tools:

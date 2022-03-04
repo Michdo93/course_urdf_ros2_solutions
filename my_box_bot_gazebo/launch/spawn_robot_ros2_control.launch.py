@@ -35,10 +35,19 @@ def generate_launch_description():
     )
 
 
+    control_launch = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            os.path.join(pkg_box_bot_gazebo_path, 'launch',
+                         'control.launch.py'),
+        )
+    )
+
+
     # create and return launch description object
     return LaunchDescription(
         [
             urdf_visualise,
             spawn_robot_description,
+            control_launch,
         ]
     )
