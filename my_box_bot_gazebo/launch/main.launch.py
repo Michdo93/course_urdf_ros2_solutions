@@ -23,7 +23,7 @@ def generate_launch_description():
     spawn_robot_world = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(pkg_box_bot_gazebo, 'launch',
-                         'spawn_robot_ros2.launch.py'),
+                         'spawn_robot_ros2_sensor.launch.py'),
         )
     )
 
