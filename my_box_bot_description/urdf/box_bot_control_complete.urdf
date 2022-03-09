@@ -428,7 +428,7 @@
     <collision name="collision_laser_scan_link">
        <origin rpy="0 0 0" xyz="0 0 0.0204"/>
       <geometry>
-        <box size="0.074986 0.074935 0.0408"/>
+        <cylinder length="0.0408" radius="0.037493"/>
       </geometry>
     </collision>
 

@@ -12,7 +12,7 @@ import xacro
 def generate_launch_description():
 
     ####### DATA INPUT ##########
-    urdf_file = 'box_bot_control_complete.urdf'
+    urdf_file = 'box_bot_control.urdf'
     #xacro_file = "box_bot.xacro"
     package_description = "my_box_bot_description"
 
