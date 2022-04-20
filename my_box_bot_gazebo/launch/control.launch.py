@@ -12,14 +12,14 @@ def generate_launch_description():
 
     spawn_controller = Node(
         package="controller_manager",
-        executable="spawner.py",
+        executable="spawner",
         arguments=["joint_state_broadcaster"],
         output="screen",
     )
 
     spawn_controller_traj = Node(
         package="controller_manager",
-        executable="spawner.py",
+        executable="spawner",
         arguments=["joint_trajectory_controller"],
         output="screen",
     )
