@@ -13,6 +13,10 @@
     <color rgba="0.0 0.5 0.0 1"/>
   </material>
 
+  <material name="yellow">
+      <color rgba="1.0 1.0 0.0 1"/>
+  </material>
+
   <material name="blue">
       <color rgba="0.0 0.0 1.0 1"/>
   </material>
@@ -75,11 +79,22 @@
   </link>
 
   <gazebo reference="left_wheel">
-    <kp>1000000000000000000000000000.0</kp>
-    <kd>1000000000000000000000000000.0</kd>
-    <mu1>10.0</mu1>
-    <mu2>10.0</mu2>
-    <material>Gazebo/Green</material>
+    <collision>
+        <surface>
+        <friction>
+            <ode>
+            <mu>10.0</mu>
+            <mu2>10.0</mu2>
+            </ode>
+        </friction>
+        <contact>
+            <ode>
+            <kp>10000000.0</kp>
+            <kd>10000000.0</kd>
+            </ode>
+        </contact>
+        </surface>
+    </collision>
   </gazebo>
 
 
@@ -99,7 +114,7 @@
         <geometry>
           <cylinder length="0.001" radius="0.035"/>
         </geometry>
-        <material name="green"/>
+        <material name="yellow"/>
       </visual>
 
       <collision>
@@ -117,11 +132,22 @@
   </link>
 
   <gazebo reference="right_wheel">
-    <kp>1000000000000000000000000000.0</kp>
-    <kd>1000000000000000000000000000.0</kd>
-    <mu1>10.0</mu1>
-    <mu2>10.0</mu2>
-    <material>Gazebo/Orange</material>
+    <collision>
+        <surface>
+        <friction>
+            <ode>
+            <mu>10.0</mu>
+            <mu2>10.0</mu2>
+            </ode>
+        </friction>
+        <contact>
+            <ode>
+            <kp>10000000.0</kp>
+            <kd>10000000.0</kd>
+            </ode>
+        </contact>
+        </surface>
+    </collision>
   </gazebo>
 
   <joint name="joint_right_wheel" type="continuous">  
@@ -168,12 +194,6 @@
     <dynamics damping="0.0" friction="0.1"/>
   </joint>
 
-    <gazebo reference="front_yaw_link">
-        <material>Gazebo/Blue</material>
-    </gazebo>
-
-
-
   <link name="front_roll_link">
       <visual>
         <origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
@@ -206,11 +226,6 @@
     <dynamics damping="0.0" friction="0.1"/>
   </joint>
 
-    <gazebo reference="front_roll_link">
-        <material>Gazebo/Red</material>
-    </gazebo>
-
-
   <link name="front_pitch_link">
     <visual>
       <origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
@@ -235,11 +250,22 @@
   </link>
 
   <gazebo reference="front_pitch_link">
-    <kp>1000000000000000000000000000.0</kp>
-    <kd>1000000000000000000000000000.0</kd>
-    <mu1>0.5</mu1>
-    <mu2>0.5</mu2>
-    <material>Gazebo/Purple</material>
+    <collision>
+        <surface>
+        <friction>
+            <ode>
+            <mu>0.5</mu>
+            <mu2>0.5</mu2>
+            </ode>
+        </friction>
+        <contact>
+            <ode>
+            <kp>10000000.0</kp>
+            <kd>10000000.0</kd>
+            </ode>
+        </contact>
+        </surface>
+    </collision>
   </gazebo>
 
   <joint name="front_pitch_joint" type="continuous">
@@ -284,11 +310,6 @@
     <dynamics damping="0.0" friction="0.1"/>
   </joint>
 
-    <gazebo reference="back_yaw_link">
-        <material>Gazebo/Blue</material>
-    </gazebo>
-
-
 
   <link name="back_roll_link">
       <visual>
@@ -322,11 +343,6 @@
     <dynamics damping="0.0" friction="0.1"/>
   </joint>
 
-    <gazebo reference="back_roll_link">
-        <material>Gazebo/Red</material>
-    </gazebo>
-
-
 
   <link name="back_pitch_link">
     <visual>
@@ -352,11 +368,22 @@
   </link>
 
   <gazebo reference="back_pitch_link">
-    <kp>1000000000000000000000000000.0</kp>
-    <kd>1000000000000000000000000000.0</kd>
-    <mu1>0.5</mu1>
-    <mu2>0.5</mu2>
-    <material>Gazebo/Yellow</material>
+    <collision>
+        <surface>
+        <friction>
+            <ode>
+            <mu>0.5</mu>
+            <mu2>0.5</mu2>
+            </ode>
+        </friction>
+        <contact>
+            <ode>
+            <kp>10000000.0</kp>
+            <kd>10000000.0</kd>
+            </ode>
+        </contact>
+        </surface>
+    </collision>
   </gazebo>
 
   <joint name="back_pitch_joint" type="continuous">
@@ -367,57 +394,9 @@
     <limit effort="1000.0" velocity="100.0" />
     <dynamics damping="0.0" friction="0.1"/>
   </joint>
+  
 
-  <!-- PLUGINS -->
-
-  <!-- JOINT PUBLISHER -->
-  <gazebo>
-    <plugin name="box_bot_joint_state" filename="libgazebo_ros_joint_state_publisher.so">
-      <ros>
-          <remapping>~/out:=joint_states</remapping>
-      </ros>
-      <update_rate>30</update_rate>
-
-      <joint_name>joint_left_wheel</joint_name>
-      <joint_name>joint_right_wheel</joint_name>
-      <joint_name>front_yaw_joint</joint_name>
-      <joint_name>back_yaw_joint</joint_name>
-      <joint_name>front_roll_joint</joint_name>
-      <joint_name>back_roll_joint</joint_name>
-      <joint_name>front_pitch_joint</joint_name>
-      <joint_name>back_pitch_joint</joint_name>
-      
-    </plugin>
-  </gazebo>
-
-  <!-- Differential drive -->
-  <gazebo>
-    <plugin filename="libgazebo_ros_diff_drive.so" name="differential_drive_controller">
-
-      <!-- wheels -->
-      <left_joint>joint_left_wheel</left_joint>
-      <right_joint>joint_right_wheel</right_joint>
-
-      <!-- kinematics -->
-      <wheel_separation>0.1</wheel_separation>
-      <wheel_diameter>0.07</wheel_diameter>
-
-      <!-- limits -->
-      <max_wheel_torque>1.0</max_wheel_torque>
-      <max_wheel_acceleration>2.0</max_wheel_acceleration>
-
-      <!-- output -->
-      <publish_odom>true</publish_odom>
-      <publish_odom_tf>true</publish_odom_tf>
-
-      <odometry_frame>odom</odometry_frame>
-      <robot_base_frame>base_link</robot_base_frame>
-
-    </plugin>
-  </gazebo>
-
-
-  <!-- Laser Position Control-->
+  <!-- Laser Position Control -->
 
   <link name="laser_scan_link">
     <visual>
@@ -494,23 +473,64 @@
     <dynamics friction="0.01"/>
   </joint>
 
-  <!-- Position Config -->
-    <ros2_control name="GazeboSystem" type="system">
-      <hardware>
-        <plugin>gazebo_ros2_control/GazeboSystem</plugin>
-      </hardware>
+  <!-- PLUGINS -->
 
-      <joint name="laser_scan_link_joint">
-        <command_interface name="position">
-          <param name="min">-0.05</param>
-          <param name="max">0.0</param>
-        </command_interface>
-        <state_interface name="position"/>
-        <state_interface name="velocity"/>
-        <state_interface name="effort"/>
-      </joint>
+  <!-- Joint State Publisher Plugin -->
+  <gazebo>
+    <plugin filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher">
+        <topic>/joint_states</topic>
+        <update_rate>30</update_rate>
+        <!-- Publish the state of these joints -->
+        <joint_name>joint_left_wheel</joint_name>
+        <joint_name>joint_right_wheel</joint_name>
+        <joint_name>front_yaw_joint</joint_name>
+        <joint_name>back_yaw_joint</joint_name>
+        <joint_name>front_roll_joint</joint_name>
+        <joint_name>back_roll_joint</joint_name>
+        <joint_name>front_pitch_joint</joint_name>
+        <joint_name>back_pitch_joint</joint_name>
+    </plugin>
+  </gazebo>  
 
-      <joint name="laser_scan_model_link_joint">
+  <!-- Differential Drive Plugin -->
+  <gazebo>
+    <plugin
+        filename="gz-sim-diff-drive-system"
+        name="gz::sim::systems::DiffDrive">
+        <left_joint>joint_left_wheel</left_joint>
+        <right_joint>joint_right_wheel</right_joint>
+        <wheel_separation>0.1</wheel_separation>
+        <wheel_radius>0.035</wheel_radius>
+        <topic>cmd_vel</topic>
+        <publish_odom>true</publish_odom>
+        <publish_odom_tf>true</publish_odom_tf>
+        <publish_wheel_tf>true</publish_wheel_tf>
+        <odom_topic>odom</odom_topic>
+        <tf_topic>tf</tf_topic>
+        <frame_id>odom</frame_id>
+        <child_frame_id>base_link</child_frame_id>
+    </plugin>
+  </gazebo>
+
+  <!-- ros2_control config -->
+  <ros2_control name="GazeboSimSystem" type="system">
+    <hardware>
+        <!-- Gazebo Sim integration plugin -->
+        <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+
+    <joint name="laser_scan_link_joint">
+      <command_interface name="position">
+        <param name="min">-0.05</param>
+        <param name="max">0.0</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+
+    <joint name="laser_scan_model_link_joint">
         <command_interface name="velocity">
           <param name="min">0.0</param>
           <param name="max">2.0</param>
@@ -519,153 +539,149 @@
         <state_interface name="velocity"/>
         <state_interface name="effort"/>
       </joint>
+   </ros2_control>
 
-  </ros2_control>
+   <!-- Gazebo Sim system plugin that boots the controller manager and parses the ros2_control tags -->
+   <gazebo>
+    <plugin filename="gz_ros2_control-system"
+            name="gz_ros2_control::GazeboSimROS2ControlPlugin">
 
+        <!-- Controller configuration YAML file -->
+        <parameters>$(find my_box_bot_description)/config/controller_position_velocity.yaml</parameters>
 
-  <gazebo>
-    <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
-      <parameters>$(find my_box_bot_description)/config/controller_position_velocity.yaml</parameters>
-      <robot_param_node>/my_robot_state_publisher_node</robot_param_node>
     </plugin>
-  </gazebo>
+   </gazebo>
 
-  <!-- Sensors -->
-  <gazebo reference="laser_scan_frame">
-    <sensor name="sensor_ray" type="ray">
-        <pose>0 0 0 0 0 0</pose>
-        <ray>
-          <scan>
-            <horizontal>
-              <samples>200</samples>
-              <resolution>1.0</resolution>
-              <min_angle>-3.14</min_angle>
-              <max_angle>3.14</max_angle>
-            </horizontal>
-          </scan>
-          <range>
-            <min>0.1</min>
-            <max>5.0</max>
-          </range>
-        </ray>
-        <always_on>true</always_on>
-        <visualize>true</visualize>
-        <update_rate>100.0</update_rate>
-        <plugin name="laser" filename="libgazebo_ros_ray_sensor.so">
-          <ros>
-            <namespace>/box_bot</namespace>
-            <remapping>~/out:=laser_scan</remapping>
-          </ros>
-          <output_type>sensor_msgs/LaserScan</output_type>
+   <!-- Enable sensors in Gazebo Sim -->
+    <gazebo>
+        <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+            <!-- use ogre2 if ogre v2.x is installed, otherwise use ogre -->
+            <render_engine>ogre2</render_engine>
         </plugin>
-      </sensor>
-	</gazebo>
+    </gazebo>
 
-  <link name="pointcloud_link">
-  </link>
+    <!-- Laser Scanner Plugin -->
+    <gazebo reference="laser_scan_frame">
+        <sensor type="gpu_lidar" name="gpu_lidar">
+            <pose relative_to='laser_scan_frame'>0 0 0 0 0 0</pose>
+            <gz_frame_id>laser_scan_frame</gz_frame_id>
+            <always_on>1</always_on>
+            <visualize>true</visualize>
+            <update_rate>100</update_rate>
+            <topic>laser_scan</topic>
+            <ray>
+                <scan>
+                    <horizontal>
+                        <samples>200</samples>
+                        <resolution>1</resolution>
+                        <min_angle>-3.14</min_angle>
+                        <max_angle>3.14</max_angle>
+                    </horizontal>
+                </scan>
+                <range>
+                    <min>0.1</min>
+                    <max>5.0</max>
+                    <resolution>0.01</resolution>
+                </range>
+            </ray>
+        </sensor>
+    </gazebo>
 
-  <joint name="pointcloud_link_joint" type="fixed">
-    <origin rpy="0 0 0" xyz="0.051 0.0 0"/>
-    <parent link="chassis"/>
-    <child link="pointcloud_link"/>
-    <axis xyz="0 0 0"/>
-  </joint>
+    <!-- PointCloud Sensor -->
 
-  <gazebo reference="pointcloud_link">
-      <sensor type="ray" name="pointcloud_sensor">
-          <ray>
-          <scan>
-              <horizontal>
-                  <samples>50</samples>
-                  <resolution>1.0</resolution>
-                  <min_angle>-1.0</min_angle>
-                  <max_angle>1.0</max_angle>
-              </horizontal>
-              <vertical>
-                  <samples>50</samples>
-                  <resolution>1.0</resolution>
-                  <min_angle>-1.0</min_angle>
-                  <max_angle>1.0</max_angle>
-              </vertical>
-          </scan>
-          <range>
-              <min>0.10</min>
-              <max>5.0</max>
-              <resolution>0.01</resolution>
-          </range>
-          <!-- Using gazebo's noise instead of plugin's -->
-          <noise>
-              <type>gaussian</type>
-              <mean>0.0</mean>
-              <stddev>0.01</stddev>
-          </noise>
-          </ray>
-          <!-- Using gazebo's update rate instead of plugin's -->
-          <update_rate>30</update_rate>
-          <plugin name="gazebo_ros_block_laser_controller" filename="libgazebo_ros_ray_sensor.so">
-          <!-- Change namespace and output topic so published topic is /rrbot/laser/pointcloud -->
-          <ros>
-              <namespace>box_bot</namespace>
-              <argument>~/out:=pointcloud</argument>
-          </ros>
-          <!-- Set output to sensor_msgs/PointCloud to get same output type as gazebo_ros_block_laser -->
-          <output_type>sensor_msgs/PointCloud</output_type>
-          <frame_name>pointcloud_link</frame_name>
+    <link name="pointcloud_link">
+    </link>
 
-          <!-- min_intensity instead of hokuyoMinIntensity -->
-          <min_intensity>100.0</min_intensity>
-          </plugin>
-      </sensor>
-  </gazebo>
+    <joint name="pointcloud_link_joint" type="fixed">
+        <origin rpy="0 0 0" xyz="0.051 0.0 0"/>
+        <parent link="chassis"/>
+        <child link="pointcloud_link"/>
+        <axis xyz="0 0 0"/>
+    </joint>
 
+    <gazebo reference="pointcloud_link">
+        <sensor type="gpu_lidar" name="pointcloud_sensor">
+            <pose relative_to="pointcloud_link">0 0 0 0 0 0</pose>
+            <!-- Ensure ROS frame_id is clean when bridged -->
+            <gz_frame_id>pointcloud_link</gz_frame_id>
+            <!-- publish at ~30 Hz and show rays in GUI -->
+            <always_on>1</always_on>
+            <visualize>true</visualize>
+            <update_rate>30</update_rate>
+            <!-- Gazebo Transport topic name (not a ROS topic yet) -->
+            <topic>pointcloud</topic>
+            <ray>
+                <scan>
+                    <horizontal>
+                        <samples>50</samples>
+                        <resolution>1</resolution>
+                        <min_angle>-1.0</min_angle>
+                        <max_angle>1.0</max_angle>
+                    </horizontal>
+                    <vertical>
+                        <samples>50</samples>
+                        <resolution>1</resolution>
+                        <min_angle>-1.0</min_angle>
+                        <max_angle>1.0</max_angle>
+                    </vertical>
+                </scan>
+                <range>
+                    <min>0.10</min>
+                    <max>5.0</max>
+                    <resolution>0.01</resolution>
+                </range>
+            </ray>
+        </sensor>
+    </gazebo>
 
-  <!-- RGB CAMERA -->
-  <link name="rgb_camera_link_frame">
-  </link>
+    <!-- RGB CAMERA -->
+    <link name="rgb_camera_link_frame">
+    </link>
 
-  <joint name="rgb_camera_link_frame_joint" type="fixed">
+    <joint name="rgb_camera_link_frame_joint" type="fixed">
       <origin rpy="0 0 0" xyz="0.051 0.0 0.05"/>
       <parent link="chassis" />
       <child link="rgb_camera_link_frame" />
       <axis xyz="0 0 0"/>
-  </joint>
+    </joint>
 
+    <!-- Wide-angle RGB camera on link `rgb_camera_link_frame` -->
     <gazebo reference="rgb_camera_link_frame">
         <sensor name="camera" type="wideanglecamera">
-          <camera>
-            <horizontal_fov>6.283</horizontal_fov>
-            <image>
-              <width>320</width>
-              <height>240</height>
-            </image>
-            <clip>
-              <near>0.1</near>
-              <far>100</far>
-            </clip>
-            <lens>
-              <type>custom</type>
-              <custom_function>
-                <c1>1.05</c1>
-                <c2>4</c2>
-                <f>1.0</f>
-                <fun>tan</fun>
-              </custom_function>
-              <scale_to_hfov>true</scale_to_hfov>
-              <cutoff_angle>3.1415</cutoff_angle>
-              <env_texture_size>512</env_texture_size>
-            </lens>
+            <pose relative_to="rgb_camera_link_frame">0 0 0 0 0 0</pose>
+            <gz_frame_id>rgb_camera_link_frame</gz_frame_id>
             <always_on>1</always_on>
+            <visualize>true</visualize>
             <update_rate>30</update_rate>
-          </camera>
-          <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
-            <cameraName>rgb_camera</cameraName>
-            <imageTopicName>image_raw</imageTopicName>
-            <cameraInfoTopicName>camera_info</cameraInfoTopicName>
-            <frameName>rgb_camera_link_frame</frameName>
-            <hackBaseline>0.07</hackBaseline>
-          </plugin>
+            <!-- Base Gazebo Transport topic (not ROS yet) -->
+            <topic>rgb_camera</topic>
+
+            <camera>
+                <horizontal_fov>6.283</horizontal_fov>
+                <image>
+                    <width>320</width>
+                    <height>240</height>
+                    <format>R8G8B8</format>
+                </image>
+                <clip>
+                    <near>0.1</near>
+                    <far>100</far>
+                </clip>
+                <!-- Wide-angle / fisheye lens settings -->
+                <lens>
+                    <type>custom</type>
+                    <custom_function>
+                        <c1>1.05</c1>
+                        <c2>4</c2>
+                        <f>1.0</f>
+                        <fun>tan</fun>
+                    </custom_function>
+                    <scale_to_hfov>true</scale_to_hfov>
+                    <cutoff_angle>3.1415</cutoff_angle>
+                    <env_texture_size>512</env_texture_size>
+                </lens>
+            </camera>
         </sensor>
     </gazebo>
-    
 
 </robot>

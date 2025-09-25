@@ -43,7 +43,6 @@
       <geometry>
         <mesh filename="package://my_box_bot_description/meshes/cute_cube.dae" scale="0.1 0.1 0.1"/>
       </geometry>
-      <material name="box_bot_blue"/>
     </visual>
 
     <collision>
@@ -108,7 +107,7 @@
         <geometry>
           <cylinder length="0.001" radius="0.035"/>
         </geometry>
-        <material name="green"/>
+        <material name="yellow"/>
       </visual>
 
       <collision>

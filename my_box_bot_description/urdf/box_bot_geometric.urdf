@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <robot name="box_bot">
-        
+
   <material name="red">
       <color rgba="1.0 0.0 0.0 1"/>
   </material>
@@ -15,10 +15,6 @@
 
   <material name="blue">
       <color rgba="0.0 0.0 1.0 1"/>
-  </material>
-
-  <material name="yellow">
-      <color rgba="1.0 1.0 0.0 1"/>
   </material>
 
   <material name="black">
@@ -219,5 +215,5 @@
   </joint>
 
 
-  
+
 </robot>

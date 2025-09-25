@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <robot name="box_bot">
-        
+
   <material name="red">
       <color rgba="1.0 0.0 0.0 1"/>
   </material>
@@ -17,20 +17,12 @@
       <color rgba="0.0 0.0 1.0 1"/>
   </material>
 
-  <material name="yellow">
-      <color rgba="1.0 1.0 0.0 1"/>
-  </material>
-
   <material name="black">
       <color rgba="0.0 0.0 0.0 1"/>
   </material>
 
   <material name="white">
       <color rgba="1.0 1.0 1.0 1"/>
-  </material>
-
-  <material name="box_bot_blue">
-      <color rgba="0.088656 0.428691 0.491021 1"/>
   </material>
 
   <link name="base_link">
@@ -43,7 +35,6 @@
       <geometry>
         <mesh filename="package://my_box_bot_description/meshes/cute_cube.dae" scale="0.1 0.1 0.1"/>
       </geometry>
-      <material name="box_bot_blue"/>
     </visual>
   </link>
 
@@ -60,7 +51,7 @@
         <geometry>
           <cylinder length="0.001" radius="0.035"/>
         </geometry>
-        <material name="red"/>
+        <material name="black"/>
       </visual>
   </link>
 
@@ -81,7 +72,7 @@
         <geometry>
           <cylinder length="0.001" radius="0.035"/>
         </geometry>
-        <material name="green"/>
+        <material name="white"/>
       </visual>
   </link>
 

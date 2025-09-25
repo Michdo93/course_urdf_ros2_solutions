@@ -9,8 +9,7 @@ from launch_ros.actions import Node
 def generate_launch_description():
 
     ####### DATA INPUT ##########
-    urdf_file = 'box_bot_physcal_properties.urdf'
-    #xacro_file = "box_bot.xacro"
+    urdf_file = 'box_bot_physical_properties.urdf'
     package_description = "my_box_bot_description"
 
     ####### DATA INPUT END ##########
